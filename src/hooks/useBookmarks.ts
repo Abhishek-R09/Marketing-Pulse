@@ -30,7 +30,7 @@ export function useBookmarks() {
       try {
         localStorage.setItem(
           BOOKMARKS_STORAGE_KEY,
-          JSON.stringify([...bookmarkedIds])
+          JSON.stringify(Array.from(bookmarkedIds))
         )
       } catch (error) {
         console.error('Failed to save bookmarks:', error)

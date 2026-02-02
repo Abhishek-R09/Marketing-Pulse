@@ -78,14 +78,14 @@ export function filterStories(stories: Story[], filters: FilterState): Story[] {
  * Get unique sources from stories
  */
 export function getUniqueSources(stories: Story[]): string[] {
-  return [...new Set(stories.map(s => s.source))].sort()
+  return Array.from(new Set(stories.map(s => s.source))).sort()
 }
 
 /**
  * Get unique contributors from stories
  */
 export function getUniqueContributors(stories: Story[]): string[] {
-  return [...new Set(stories.map(s => s.contributor))].filter(Boolean).sort()
+  return Array.from(new Set(stories.map(s => s.contributor))).filter(Boolean).sort()
 }
 
 /**
